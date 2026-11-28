@@ -67,7 +67,7 @@
         <div class="adv-note lt-where adv-pop" style="animation-delay:.5s">${data.where || ""}</div>
         <div class="adv-center"><button class="btn adv-pop lt-got" style="animation-delay:.9s">${data.gotLabel || "🧺 Gefunden!"}</button></div>
         <div class="lt-after"></div>`;
-      el.querySelector(".lt-tip").scrollIntoView({ block: "start", behavior: "smooth" });
+      setTimeout(() => { const body = el.closest(".sheet-body"), t = el.querySelector(".lt-tip"); if (body && t) body.scrollTo({ top: body.scrollTop + t.getBoundingClientRect().top - body.getBoundingClientRect().top - 12, behavior: "smooth" }); }, 650);
       el.querySelector(".lt-got").addEventListener("click", e => { e.currentTarget.remove(); ADV.finish(el.querySelector(".lt-after"), day, data, api, { title: "LOOT<br>GESICHERT!" }); });
     }
     el.querySelector(".lt-item").addEventListener("click", show);

@@ -18,7 +18,10 @@
 
   window.DOOR_TYPES.memory = function (el, day, data, api) {
     const pairs = data.pairs || [];
-    const deck = ADV.shuffle([...pairs.keys(), ...pairs.keys()]);
+    const C = 4;
+    const ok = dk => dk.every((k, i) => (i % C === C - 1 || dk[i + 1] !== k) && dk[i + C] !== k && (i % C === 0 || dk[i + C - 1] !== k) && (i % C === C - 1 || dk[i + C + 1] !== k));
+    let deck, tries = 0;
+    do { deck = ADV.shuffle([...pairs.keys(), ...pairs.keys()]); } while (!ok(deck) && ++tries < 500);
     el.innerHTML = `
       <p class="lead">${data.intro || ""}</p>
       <div class="adv-hud"><span class="mem-found">PAARE: 0/${pairs.length}</span><span class="mem-moves">ZÜGE: 0</span></div>

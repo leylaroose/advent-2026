@@ -282,10 +282,20 @@
     void sheet.offsetWidth;
     sheet.classList.remove("show"); void sheet.offsetWidth;
     sheet.classList.add("show");
+    currentDay = d;
     cleanup = render(body, d, data, { year: YEAR, cleared: cleared.has(d), complete: () => markCleared(d) }) || null;
     if (location.hash !== "#" + d) history.replaceState(null, "", location.pathname + location.search + "#" + d);
   }
+  let currentDay = null;
   window.closeLevel = () => closeSheet();
+  // Level nochmal von vorne spielen
+  window.replayLevel = () => {
+    const d = currentDay; if (!d) return;
+    const data = A.days[d], body = $("#sheetBody");
+    if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
+    body.innerHTML = ""; body.scrollTo({ top: 0 });
+    cleanup = (window.DOOR_TYPES[data.type] || window.DOOR_TYPES.bald)(body, d, data, { year: YEAR, cleared: false, complete: () => markCleared(d) }) || null;
+  };
   function closeSheet() {
     sheet.classList.remove("show");
     scrim.classList.remove("show");

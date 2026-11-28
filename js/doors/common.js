@@ -24,12 +24,13 @@ window.ADV = {
   reveal(node) {
     const body = node.closest(".sheet-body"); if (!body) return;
     const br = body.getBoundingClientRect(), nr = node.getBoundingClientRect();
-    const target = nr.height + 20 < br.height ? body.scrollTop + nr.bottom - br.bottom + 70 : body.scrollTop + nr.top - br.top - 10;
+    const fits = nr.height + 90 < br.height;
+    const target = fits ? body.scrollTop + nr.bottom - br.bottom + 70 : body.scrollTop + nr.top - br.top - 12;
     body.scrollTo({ top: Math.max(0, target), behavior: "smooth" });
   },
   /** Button zurück zur Übersicht */
-  backBtn(delay = 0) {
-    return `<div class="adv-center"><button class="btn adv-back adv-pop" style="animation-delay:${delay}s" onclick="window.closeLevel && window.closeLevel()">🎄 Zurück zur Übersicht</button></div>`;
+  backBtn(delay = 0, replay = true) {
+    return `<div class="adv-center adv-btns"><button class="btn adv-back adv-pop" style="animation-delay:${delay}s" onclick="window.closeLevel && window.closeLevel()">🎄 Zurück zur Übersicht</button>${replay ? `<button class="btn secondary adv-replay adv-pop" style="animation-delay:${delay + .15}s" onclick="window.replayLevel && window.replayLevel()">🔁 Nochmal spielen</button>` : ""}</div>`;
   },
   shuffle(a) {
     a = a.slice();
@@ -50,8 +51,9 @@ window.ADV = {
       ${ADV.backBtn(msg ? 1.2 : .7)}`;
     el.appendChild(wrap);
     if (api && api.complete) api.complete();
-    setTimeout(() => { if (!opts.noScroll) ADV.reveal(wrap); ADV.celebrate(wrap.querySelector(".adv-banner")); }, 120);
-    if (!opts.noScroll) setTimeout(() => ADV.reveal(wrap), 1500); // nochmal, nachdem alles eingeblendet ist
+    const anchor = opts.anchor || wrap;
+    setTimeout(() => { if (!opts.noScroll) ADV.reveal(anchor); ADV.celebrate(wrap.querySelector(".adv-banner")); }, 120);
+    if (!opts.noScroll) setTimeout(() => ADV.reveal(anchor), 1500); // nochmal, nachdem alles eingeblendet ist
     return wrap;
   }
 };

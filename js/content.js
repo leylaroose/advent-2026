@@ -180,11 +180,11 @@ window.ADVENT = {
       // Optional statt Emoji ein Foto: { img: "img/memory-1.jpg", text: "..." }
       pairs: [
         { img: "img/essen-schmorbraten.jpg", text: "Schmorbraten mit Knödelwürfeln und Feldsalat. 🤤" },
-        { img: "img/essen-gulasch.jpg", text: "Gulasch mit Semmelknödeln." },
+        { img: "img/essen-braten.jpg", text: "Rinderbraten mit Kartoffeln und ganz viel Soße." },
         { img: "img/essen-bourguignon.jpg", text: "Bœuf bourguignon auf Bandnudeln. Très chic!" },
         { img: "img/essen-carbonara.jpg", text: "Pasta! (Du weißt, wie man mich glücklich macht.) 🍝" },
         { img: "img/essen-tacos.jpg", text: "Taco-Abend! 🌮" },
-        { img: "img/essen-fruehstueck.jpg", text: "Frühstück vom Sternekoch. ☕" },
+        { img: "img/essen-steak.jpg", text: "Steak mit Pommes. Perfekt gebraten. 🥩" },
         { img: "img/essen-kofta.jpg", text: "Köfte mit Joghurt, Walnüssen und Fladenbrot." },
         { img: "img/essen-weihnachten.jpg", text: "Weihnachtsessen mit Rotkohl und Knödeln. 🎄" }
       ],

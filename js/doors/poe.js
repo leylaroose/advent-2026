@@ -232,7 +232,7 @@
       timers.push(setTimeout(() => {
         const rows = Object.entries(stash).map(([n, k]) => { const l = [...LOOT, ...BL].find(x => x.name === n) || {}; return `<div><span style="color:${l.color || "#c8c8c8"}">${l.icon || ""} ${n}</span><span>×${k}</span></div>`; }).join("");
         el.querySelector(".poa-out").innerHTML = `<div class="poa-stash adv-pop"><h4>Deine Beute (☠ ${kills} Monster)</h4>${rows || "<div>Nichts. Aber du hast gekämpft!</div>"}</div><div class="poa-after"></div>`;
-        ADV.finish(el.querySelector(".poa-after"), day, data, api, { title: "KRAMPUS<br>BESIEGT!" });
+        ADV.finish(el.querySelector(".poa-after"), day, data, api, { title: "KRAMPUS<br>BESIEGT!", anchor: el.querySelector(".poa-out") });
       }, 900));
     }
     el.querySelector(".poa-go").addEventListener("click", start);

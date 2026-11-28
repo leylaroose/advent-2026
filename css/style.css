@@ -381,3 +381,10 @@ body {
 .adv-big-emoji { font-size: 76px; display: inline-block; animation: hop 1.6s ease-in-out infinite; }
 
 .adv-back { margin: 26px auto 0; }
+
+/* Abschluss einheitlich: Nachricht immer linksbündig, Buttons untereinander */
+.adv-finish, .adv-note { text-align: left; }
+.adv-finish .adv-banner { text-align: center; }
+.adv-btns { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.adv-btns .adv-back { margin: 26px auto 0; }
+.adv-replay { font-size: 15px; padding: 9px 16px; }
