@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3d27">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ein Geschenk für Jan</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=50">
+  <style>
+    body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
+    .g-page { position: relative; z-index: 2; max-width: 460px; margin: 0 auto; padding: 28px 18px 60px; text-align: center; }
+    .g-kick { font-family: var(--pixel-font); font-size: 11px; color: var(--lime); letter-spacing: .1em; text-shadow: 2px 2px 0 var(--ink); }
+    .g-h { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 10vw, 46px); line-height: 1; color: var(--cream); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 3px 4px 0 var(--ink); margin: 10px 0 6px; }
+    .g-sub { font-weight: 800; color: var(--mint); margin: 0 0 18px; }
+    /* Das Geschenk */
+    .gift { position: relative; width: 250px; height: 250px; margin: 40px auto 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    .gift.wiggle { animation: gWig 2.4s ease-in-out infinite; }
+    @keyframes gWig { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-6deg) scale(1.03); } 80% { transform: rotate(6deg) scale(1.03); } 85% { transform: rotate(-4deg); } 90% { transform: rotate(3deg); } }
+    .g-box { position: absolute; left: 10px; right: 10px; bottom: 0; height: 180px; border: 4px solid var(--ink); border-radius: 12px; overflow: hidden;
+      background: var(--leaf) repeating-linear-gradient(-45deg, rgba(255,255,255,.18) 0 12px, transparent 12px 26px); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .g-lid { position: absolute; left: 0; right: 0; top: 48px; height: 50px; border: 4px solid var(--ink); border-radius: 12px; z-index: 3;
+      background: #3fb56c repeating-linear-gradient(-45deg, rgba(255,255,255,.18) 0 12px, transparent 12px 26px); transition: transform .9s cubic-bezier(.3,1.4,.5,1), opacity .9s; }
+    .g-rib-v, .g-rib-h { position: absolute; background: var(--red); border: 4px solid var(--ink); z-index: 2; transition: transform .6s, opacity .6s; }
+    .g-rib-v { left: 50%; width: 40px; translate: -50% 0; top: 48px; bottom: 0; border-block: 0; }
+    .g-rib-h { left: 10px; right: 10px; top: 150px; height: 36px; border-inline: 0; }
+    .g-bow { position: absolute; left: 50%; top: -8px; width: 140px; translate: -50% 0; z-index: 4; transition: transform .7s cubic-bezier(.5,-0.3,.6,1), opacity .7s; filter: drop-shadow(3px 4px 0 var(--ink)); }
+    .g-tag { position: absolute; right: -14px; top: 92px; z-index: 5; rotate: 12deg; background: var(--cream); color: var(--ink); border: 3px solid var(--ink); border-radius: 8px;
+      padding: 6px 10px; font-family: var(--display); font-weight: 700; font-size: 16px; transition: transform .6s, opacity .6s; }
+    .g-paper { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+    .g-paper i { position: absolute; top: 0; bottom: 0; width: 50%; background: var(--red) repeating-linear-gradient(45deg, rgba(255,255,255,.2) 0 8px, transparent 8px 20px); border: 4px solid var(--ink); opacity: 0; }
+    .g-paper i:first-child { left: 0; border-radius: 12px 0 0 12px; } .g-paper i:last-child { right: 0; border-radius: 0 12px 12px 0; }
+    .gift.s1 .g-bow { transform: translateY(-120px) rotate(-30deg) scale(.6); opacity: 0; }
+    .gift.s1 .g-tag { transform: translate(60px, 120px) rotate(60deg); opacity: 0; }
+    .gift.s2 .g-rib-v { transform: scaleY(0); opacity: 0; } .gift.s2 .g-rib-h { transform: scaleX(0); opacity: 0; }
+    .gift.s3 .g-lid { transform: translate(-40px, -260px) rotate(-40deg); opacity: 0; }
+    .gift.s3 .g-glow { opacity: 1; transform: translateX(-50%) scale(1); }
+    .g-glow { position: absolute; left: 50%; bottom: 120px; width: 280px; height: 280px; transform: translateX(-50%) scale(.3); opacity: 0; z-index: 1; transition: transform 1s, opacity 1s;
+      background: repeating-conic-gradient(rgba(255,200,61,.45) 0 10deg, transparent 10deg 20deg); border-radius: 50%; mask: radial-gradient(circle, #000 30%, transparent 70%); -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); animation: spin 14s linear infinite; }
+    .g-hint { margin-top: 26px; font-weight: 900; color: var(--cream); font-size: 17px; }
+    .g-hint b { display: inline-block; animation: hop 1s ease-in-out infinite; }
+    .g-taps { margin-top: 6px; font-family: var(--pixel-font); font-size: 9px; color: var(--mint); }
+    /* Inhalt */
+    .g-in { display: none; text-align: left; }
+    .g-in.on { display: block; }
+    .g-card { background: var(--cream); color: var(--ink); border: 3.5px solid var(--ink); border-radius: 22px; padding: 18px 16px; margin-top: 18px; animation: riseIn .7s cubic-bezier(.3,1.5,.5,1) both; }
+    .g-card h2 { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.05; color: var(--forest); margin: 4px 0 8px; }
+    .g-card p { font-weight: 800; line-height: 1.45; margin: 8px 0; }
+    .g-card .k { font-family: var(--pixel-font); font-size: 9px; color: var(--leaf); letter-spacing: .08em; }
+    .g-count { display: flex; align-items: baseline; gap: 10px; margin: 6px 0; }
+    .g-count .n { font-family: var(--pixel-font); font-size: 30px; color: var(--leaf); text-shadow: 2px 2px 0 var(--ink); }
+    .g-btn { display: flex; width: 100%; margin-top: 12px; text-decoration: none; }
+    .g-small { font-size: 14px !important; font-weight: 700 !important; color: #4d6b5a; }
+    .g-card:nth-child(2) { animation-delay: .25s; } .g-card:nth-child(3) { animation-delay: .5s; }
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="sky" aria-hidden="true"></div>
+  <main class="g-page">
+    <div class="g-kick">🎄 POST FÜR JAN 🎄</div>
+    <h1 class="g-h">Ein Geschenk<br>für dich!</h1>
+    <p class="g-sub">Von Leyla, mit Liebe verpackt.</p>
+
+    <div class="gift wiggle" id="gift" role="button" aria-label="Geschenk auspacken">
+      <div class="g-glow"></div>
+      <div class="g-box"></div>
+      <div class="g-rib-v"></div>
+      <div class="g-rib-h"></div>
+      <div class="g-lid"></div>
+      <svg class="g-bow" viewBox="0 0 220 170" aria-hidden="true">
+        <path d="M104 62 C70 10 12 6 14 46 C16 84 70 84 104 66 Z" fill="#e8414a" stroke="#0a2418" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M116 62 C150 10 208 6 206 46 C204 84 150 84 116 66 Z" fill="#e8414a" stroke="#0a2418" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M100 72 L70 130 L88 122 L96 138 L112 80 Z M120 72 L150 130 L132 122 L124 138 L108 80 Z" fill="#b9252e" stroke="#0a2418" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="94" y="46" width="32" height="34" rx="10" fill="#b9252e" stroke="#0a2418" stroke-width="6"/>
+      </svg>
+      <div class="g-tag">Für Jan ❤️</div>
+    </div>
+    <p class="g-hint" id="hint"><b>👆 Tipp aufs Geschenk!</b></p>
+    <p class="g-taps" id="taps"></p>
+
+    <section class="g-in" id="inside">
+      <div class="g-card">
+        <div class="k">DEIN ADVENTSKALENDER</div>
+        <h2>Jans Road to Christmas 🎮</h2>
+        <p>24 Level, 24 Tage. Jeden Morgen schaltet sich ein neues Level frei: Spiele, Rätsel, Erinnerungen und ein paar Überraschungen in der echten Welt.</p>
+        <div class="g-count"><span class="n" id="days">3</span><span>Mal schlafen bis Level 1</span></div>
+        <a class="btn g-btn" href="./">🎄 Zum Kalender</a>
+        <p class="g-small">Speicher dir den Link am besten auf dem Startbildschirm.</p>
+      </div>
+      <div class="g-card">
+        <div class="k">DAILY QUESTS</div>
+        <h2>📅 Deine Erinnerungen</h2>
+        <p>Jeden Morgen um 7:10 Uhr erinnert dich dein Kalender an das neue Level. Mit einem Tipp auf den Termin landest du direkt im Spiel.</p>
+        <a class="btn secondary g-btn" href="road-to-christmas.ics" download>📥 Kalenderdatei laden</a>
+        <p class="g-small">Die Datei hängt auch an der Mail.</p>
+      </div>
+      <div class="g-card">
+        <p style="font-family:var(--display);font-size:20px;color:var(--forest)">Frohe Adventszeit, my love! Ich hoffe, du hast genauso viel Spaß beim Spielen wie ich beim Bauen. ❤️</p>
+        <p style="text-align:right;font-family:var(--display);color:var(--red);font-size:20px">Leyla ❤️</p>
+      </div>
+    </section>
+  </main>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <script src="js/fx.js?v=50"></script>
+  <script>
+  (function () {
+    const gift = document.getElementById("gift"), hint = document.getElementById("hint"), taps = document.getElementById("taps");
+    // Sterne im Hintergrund
+    const sky = document.querySelector(".sky");
+    for (let i = 0; i < 18; i++) { const s = document.createElement("i"); s.className = "star"; s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;--s:${8 + Math.random() * 12}px;--d:${2 + Math.random() * 3}s;--delay:${-Math.random() * 5}s`; sky.appendChild(s); }
+    // Countdown bis 1.12. (Berlin)
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    const [y, m, d] = today.split("-").map(Number);
+    const left = Math.round((Date.UTC(2026, 11, 1) - Date.UTC(y, m - 1, d)) / 864e5);
+    if (left <= 0) { document.querySelector(".g-count").innerHTML = '<span class="n">▶</span><span>Level 1 ist schon offen!</span>'; }
+    else document.getElementById("days").textContent = left;
+    // Auspacken in 3 Schritten
+    let step = 0;
+    const texts = ["", "Noch mal! 🎀", "Fast! Noch einmal! 🎁"];
+    gift.addEventListener("click", () => {
+      if (step >= 3) return;
+      step++;
+      gift.classList.remove("wiggle");
+      gift.classList.add("s" + step);
+      const r = gift.getBoundingClientRect();
+      if (navigator.vibrate) navigator.vibrate(step === 3 ? [60, 40, 140] : 25);
+      if (step < 3) {
+        FX.burst(r.left + r.width / 2, r.top + 60, { count: 30, speed: 8, size: 8, life: 60 });
+        hint.innerHTML = `<b>${texts[step]}</b>`;
+        taps.textContent = "●".repeat(step) + "○".repeat(3 - step);
+      } else {
+        hint.textContent = ""; taps.textContent = "";
+        FX.burst(r.left + r.width / 2, r.top + r.height / 2, { count: 180, speed: 17 });
+        FX.burst(r.left + r.width / 2, r.top + r.height / 2, { count: 40, shapes: ["star"], colors: ["#ffc83d", "#c9f07a"], speed: 12, size: 16 });
+        FX.rain(140);
+        setTimeout(() => {
+          document.getElementById("inside").classList.add("on");
+          document.getElementById("inside").scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 900);
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

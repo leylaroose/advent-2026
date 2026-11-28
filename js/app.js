@@ -18,9 +18,16 @@
   const unlockDate = d => `${YEAR}-12-${pad(d)}`;
   let today = berlinToday();
   const sleepsUntil = d => daysBetween(today, unlockDate(d));
-  // Vorschau-Phase: bis einschließlich 29.11. sind alle Level offen (zum Durchspielen).
-  // Ab dem 30.11. gilt automatisch wieder: ein Level pro Tag.
-  const PREVIEW = !params.has("datum") && berlinToday() < `${YEAR}-11-30`;
+  // Vorschau nur für Leyla: ?vorschau=1 schaltet auf diesem Gerät alle Level frei, ?vorschau=0 wieder aus.
+  // Ohne das gilt immer: ein Level pro Tag (Europe/Berlin).
+  if (params.has("vorschau")) {
+    try { params.get("vorschau") === "0" ? localStorage.removeItem("adventvorschau") : localStorage.setItem("adventvorschau", "1"); } catch (e) {}
+    params.delete("vorschau");
+    const q = params.toString();
+    history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash);
+  }
+  let PREVIEW = false;
+  try { PREVIEW = !params.has("datum") && localStorage.getItem("adventvorschau") === "1"; } catch (e) {}
   const isOpenable = d => PREVIEW || sleepsUntil(d) <= 0;
   const sleepText = n => n === 1 ? "Noch 1 Mal schlafen 😴" : `Noch ${n} Mal schlafen 😴`;
   const todayDay = () => {
