@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=51">
+  <link rel="stylesheet" href="css/style.css?v=52">
   <style>
     body { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
     .g-page { position: relative; z-index: 2; max-width: 460px; margin: 0 auto; padding: 28px 18px 60px; text-align: center; }
@@ -45,6 +45,8 @@
     .g-hint b { display: inline-block; animation: hop 1s ease-in-out infinite; }
     .g-taps { margin-top: 6px; font-family: var(--pixel-font); font-size: 9px; color: var(--mint); }
     /* Inhalt */
+    .g-top { transition: opacity .5s, transform .5s; }
+    .g-top.gone { opacity: 0; transform: scale(.7) translateY(-40px); }
     .g-in { display: none; text-align: left; }
     .g-in.on { display: block; }
     .g-card { background: var(--cream); color: var(--ink); border: 3.5px solid var(--ink); border-radius: 22px; padding: 18px 16px; margin-top: 18px; animation: riseIn .7s cubic-bezier(.3,1.5,.5,1) both; }
@@ -62,6 +64,7 @@
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="sky" aria-hidden="true"></div>
   <main class="g-page">
+    <div class="g-top" id="top">
     <div class="g-kick">🎄 POST FÜR JAN 🎄</div>
     <h1 class="g-h">Ein Geschenk<br>für dich!</h1>
     <p class="g-sub">Von Leyla, mit Liebe verpackt.</p>
@@ -82,6 +85,7 @@
     </div>
     <p class="g-hint" id="hint"><b>👆 Tipp aufs Geschenk!</b></p>
     <p class="g-taps" id="taps"></p>
+    </div>
 
     <section class="g-in" id="inside">
       <div class="g-card">
@@ -97,7 +101,6 @@
         <h2>📅 Deine Erinnerungen</h2>
         <p>Jeden Morgen um 7:10 Uhr erinnert dich dein Kalender an das neue Level. Mit einem Tipp auf den Termin landest du direkt im Spiel.</p>
         <a class="btn secondary g-btn" href="road-to-christmas.ics" download>📥 Kalenderdatei laden</a>
-        <p class="g-small">Die Datei hängt auch an der Mail.</p>
       </div>
       <div class="g-card">
         <p style="font-family:var(--display);font-size:20px;color:var(--forest)">Frohe Adventszeit, my love! Ich hoffe, du hast genauso viel Spaß beim Spielen wie ich beim Bauen. ❤️</p>
@@ -106,7 +109,7 @@
     </section>
   </main>
   <canvas id="fx" aria-hidden="true"></canvas>
-  <script src="js/fx.js?v=51"></script>
+  <script src="js/fx.js?v=52"></script>
   <script>
   (function () {
     const gift = document.getElementById("gift"), hint = document.getElementById("hint"), taps = document.getElementById("taps");
@@ -138,10 +141,13 @@
         FX.burst(r.left + r.width / 2, r.top + r.height / 2, { count: 180, speed: 17 });
         FX.burst(r.left + r.width / 2, r.top + r.height / 2, { count: 40, shapes: ["star"], colors: ["#ffc83d", "#c9f07a"], speed: 12, size: 16 });
         FX.rain(140);
+        setTimeout(() => document.getElementById("top").classList.add("gone"), 900);
         setTimeout(() => {
+          document.getElementById("top").style.display = "none";
           document.getElementById("inside").classList.add("on");
-          document.getElementById("inside").scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 900);
+          window.scrollTo({ top: 0 });
+          FX.burst(innerWidth / 2, 120, { count: 60, shapes: ["star"], colors: ["#ffc83d", "#c9f07a", "#fff5df"], speed: 10, size: 14 });
+        }, 1400);
       }
     });
   })();

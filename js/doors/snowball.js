@@ -57,16 +57,16 @@
       slots.forEach(s => s.classList.remove("up", "hit"));
       let i; do { i = Math.floor(Math.random() * 3); } while (i === cur);
       cur = i; const s = slots[i]; setFace(s, "normal"); s.classList.add("up");
-      const stay = Math.max(600, 1000 - score * 45);
+      const stay = Math.max(480, 850 - score * 40);
       // manchmal wirft sie zurück
-      if (Math.random() < 0.65) later(() => { if (running && s.classList.contains("up") && !s.classList.contains("hit")) throwBall(s); }, stay * 0.45);
+      if (Math.random() < 0.85) later(() => { if (running && s.classList.contains("up") && !s.classList.contains("hit")) { throwBall(s); if (score >= GOAL / 2 && Math.random() < 0.4) later(() => running && throwBall(s), 220); } }, stay * 0.4);
       later(() => { s.classList.remove("up"); later(peek, 350); }, stay);
     }
     function throwBall(s) {
       const r = s.getBoundingClientRect(), a = ar.getBoundingClientRect();
       const b = document.createElement("button");
       b.className = "sbl-ball"; b.setAttribute("aria-label", "Schneeball");
-      const dur = Math.max(650, 1050 - score * 40);
+      const dur = Math.max(520, 850 - score * 35);
       b.style.setProperty("--t", dur + "ms");
       b.style.left = r.left - a.left + r.width / 2 + "px"; b.style.top = a.height * 0.45 + "px";
       ar.appendChild(b);

@@ -388,3 +388,4 @@ body {
 .adv-btns { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .adv-btns .adv-back { margin: 26px auto 0; }
 .adv-replay { font-size: 15px; padding: 9px 16px; }
+.adv-note { hyphens: auto; -webkit-hyphens: auto; }

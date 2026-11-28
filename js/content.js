@@ -264,8 +264,8 @@ window.ADVENT = {
       face: "img/leyla-grinsen.jpg",
       faces: { mad: "img/leyla-motzig.jpg", smug: "img/leyla-grinsen.jpg", wow: "img/leyla-staunen.jpg" },
       points: 5,
-      aiSpeed: 0.62, // wie schnell Leyla läuft (höher = schwerer)
-      aiError: 2.1,  // wie ungenau Leyla zielt (höher = leichter)
+      aiSpeed: 0.7, // wie schnell Leyla läuft (höher = schwerer)
+      aiError: 1.9,  // wie ungenau Leyla zielt (höher = leichter)
       taunts: {
         start: "Na, traust du dich? Ich bin heute in Topform. 🎾",
         janPoint: ["Das war im Aus! 😤", "Netzroller zählt nicht!", "Ich war abgelenkt!", "Der Wind!!", "Ich hab die Sonne in den Augen! 😤", "Grrr."],
@@ -400,8 +400,8 @@ window.ADVENT = {
       title: "Schneeballschlacht",
       teaser: "Heute fliegen Schneebälle! ❄️",
       intro: "Ich hab mich hinter den Schneewällen versteckt. Triff mich!",
-      how: "Tipp mich an, wenn ich hinter einer Mauer auftauche. Werfe ich zurück, tipp den Schneeball weg, bevor er dich trifft. 8 Treffer zum Sieg, du hast 3 Leben.",
-      goal: 8,
+      how: "Tipp mich an, wenn ich hinter einer Mauer auftauche. Werfe ich zurück, tipp den Schneeball weg, bevor er dich trifft. 10 Treffer zum Sieg, du hast 3 Leben.",
+      goal: 10,
       lives: 3,
       faces: { normal: "img/leyla-grinsen.jpg", mad: "img/leyla-motzig.jpg", wow: "img/leyla-staunen.jpg" },
       taunts: {

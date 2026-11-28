@@ -100,7 +100,9 @@
     }
     function step(dt) {
       // Leyla-KI: folgt dem Ball, aber mit begrenzter Geschwindigkeit und kleinem Zielfehler
-      const aiSpeed = W * (data.aiSpeed || 0.95);
+      // Gummiband: führt Jan, wird Leyla besser. Bis sie einen Punkt hat, spielt sie bei Jan-Führung fast perfekt.
+      const lead = sj - sl, mustScore = sl === 0 && sj >= 3;
+      const aiSpeed = W * (data.aiSpeed || 0.95) * (mustScore ? 1.6 : lead > 0 ? 1.1 : 1);
       const target = ball && ball.vy < 0 ? ball.x + (ley.err || 0) : W / 2;
       const d = target - ley.x;
       ley.x += Math.sign(d) * Math.min(Math.abs(d), aiSpeed * dt);
@@ -115,11 +117,13 @@
         if (Math.abs(ball.y - py) < PH / 2 + ball.r && Math.abs(ball.x - pad.x) < PW() / 2 + ball.r && Math.sign(ball.vy) === -dir) {
           const off = (ball.x - pad.x) / (PW() / 2); // -1..1
           ball.speed = Math.min(H * 1.5, ball.speed * 1.06);
-          const ang = off * 0.95;
+          let ang = off * 0.95;
+          // Leyla braucht ihren Punkt: scharf in die Ecke weg von Jan, schneller
+          if (dir === 1 && sl === 0 && sj >= 3) { ang = (jan.x < W / 2 ? 1 : -1) * 0.95; ball.speed = Math.min(H * 2, ball.speed * 1.6); }
           ball.vx = Math.sin(ang) * ball.speed; ball.vy = Math.cos(ang) * ball.speed * dir;
           ball.y = py + dir * (PH / 2 + ball.r + 1);
           if (navigator.vibrate && dir === -1) navigator.vibrate(8);
-          ley.err = (Math.random() - 0.5) * PW() * (data.aiError || 1.5);
+          ley.err = (Math.random() - 0.5) * PW() * (data.aiError || 1.5) * (sl === 0 && sj >= 3 ? 0.1 : sj - sl > 0 ? 0.8 : 1);
           return true;
         }
         return false;
