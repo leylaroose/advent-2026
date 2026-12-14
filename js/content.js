@@ -312,7 +312,7 @@ window.ADVENT = {
       mission: [
         { icon: "🎢", text: "Die wildeste Achterbahn fahren, die heute offen ist" },
         { icon: "😱", text: "Ein Fahrfoto anschauen und über unsere Gesichter lachen" },
-        { icon: "🥨", text: "Eine Brezel oder gebrannte Mandeln teilen" },
+        { icon: "🍷", text: "Einen Glühwein zusammen trinken" },
         { icon: "📸", text: "Ein Selfie von uns beiden machen, das morgen eine Rolle spielt 👀" }
       ],
       missionReward: "Level 2 der Europa-Park-Saga geschafft, my love! Danke für diesen Tag mit dir. Mit dir ist jede Achterbahn nur halb so gruselig. ❤️"
