@@ -34,11 +34,14 @@
     const got = {};
     const scoreTxt = () => KINDS.map(k => `${k} ${Math.min(got[k] || 0, NEED[k])}/${NEED[k]}`).join("  ");
     const isDone = () => KINDS.every(k => (got[k] || 0) >= NEED[k]);
+    const X = !!data.extreme; // Level 15: schneller, steiler, Hindernisse, 3 Leben
+    const LIVES = X ? 3 : 0; let lives = LIVES, hurt = 0, shake = 0;
+    const livesTxt = () => "❤️".repeat(lives) + "🖤".repeat(LIVES - lives);
     el.innerHTML = `
       <p class="lead">${data.intro || ""}</p>
       <div class="cst-wrap">
         <canvas></canvas>
-        <div class="cst-name">DOBI-EXPRESS</div><div class="cst-hud"><span class="cst-score">${scoreTxt()}</span><span class="cst-time">⏱ 40</span></div>
+        <div class="cst-name">${data.ride || "DOBI-EXPRESS"}</div><div class="cst-hud"><span class="cst-score">${scoreTxt()}</span><span>${X ? `<span class="cst-lives">${livesTxt()}</span> ` : ""}<span class="cst-time">⏱ ${data.time || 40}</span></span></div>
         <div class="cst-tap" hidden>TIPPEN = SPRINGEN</div>
         <div class="cst-start"><button class="btn">🎢 Einsteigen!</button></div>
       </div>
@@ -60,14 +63,18 @@
     }
     const fitT = 0;
 
-    const track = wx => H * 0.68 + Math.sin(wx * 0.009) * 46 + Math.sin(wx * 0.023 + 1) * 20; // Welt-Koordinate
-    let scroll = 0, speed = 3.2, running = false, over = false, raf = 0, frame = 0;
+    const track = X
+      ? wx => H * 0.66 + Math.sin(wx * 0.011) * 62 + Math.sin(wx * 0.027 + 1) * 24
+      : wx => H * 0.68 + Math.sin(wx * 0.009) * 46 + Math.sin(wx * 0.023 + 1) * 20; // Welt-Koordinate
+    const SPEED0 = X ? 4.3 : 3.2, SPEEDMAX = X ? 6.6 : 5.2;
+    let scroll = 0, speed = SPEED0, running = false, over = false, raf = 0, frame = 0;
     const TIME = data.time || 40; let left = TIME, tStart = 0;
     const cartX = () => W * 0.28;
     let cy = track(cartX()), vy = 0, grounded = true;
     fit();
     let items = [], pops = [], score = 0, spawnN = 0;
-    const PATTERN = [1, 0, 1, 2, 1, 1, 0, 2, 1, 1];
+    // "x" = Hindernis auf der Schiene (drüberspringen!)
+    const PATTERN = X ? [1, "x", 0, 2, "x", 1, 1, "x", 2, 0, "x", 1] : [1, 0, 1, 2, 1, 1, 0, 2, 1, 1];
     const stars = Array.from({ length: 40 }, () => ({ x: Math.random(), y: Math.random() * 0.55, r: Math.random() * 1.6 + .4, t: Math.random() * 6 }));
 
     function jump() {
@@ -80,6 +87,7 @@
       const wx = scroll + W + 30;
       // fester Rhythmus: meist springen nötig (0 = auf der Schiene, 1 = Sprung, 2 = hoher Sprung)
       const lvl = PATTERN[spawnN++ % PATTERN.length];
+      if (lvl === "x") { items.push({ wx, obs: data.obstacle || "⛄", y: track(wx) - 18, bob: 0 }); return; }
       items.push({ wx, y: track(wx) - [22, 74 + Math.random() * 10, 96][lvl], kind: Math.random() < 0.6 ? KINDS[0] : KINDS[1], bob: Math.random() * 6 });
     }
 
@@ -101,7 +109,9 @@
     }
 
     function draw() {
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
+      if (shake > 0) ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
       const g = ctx.createLinearGradient(0, 0, 0, H);
       g.addColorStop(0, "#08251a"); g.addColorStop(1, "#13573a");
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -126,9 +136,15 @@
       ctx.lineWidth = 2; ctx.strokeStyle = "#0a2418"; ctx.stroke();
       // Items
       ctx.font = "26px system-ui, Apple Color Emoji, Segoe UI Emoji"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      for (const it of items) { const sx = it.wx - scroll; ctx.fillText(it.kind, sx, it.y + Math.sin(frame * 0.08 + it.bob) * 4); }
+      for (const it of items) { const sx = it.wx - scroll; ctx.fillText(it.obs || it.kind, sx, it.y + (it.obs ? 0 : Math.sin(frame * 0.08 + it.bob) * 4)); }
+      // Fahrtwind-Streifen im Extreme-Modus
+      if (X && running) {
+        ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 2;
+        for (let i = 0; i < 7; i++) { const yy = (i * 53 + frame * 3) % H, xx = W - ((frame * speed * 2.2 + i * 97) % (W + 80)); ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx + 40 + speed * 6, yy); ctx.stroke(); }
+      }
       // Wagen
       const x = cartX();
+      if (hurt > 0 && Math.floor(hurt / 5) % 2) { /* blinkt nach Treffer */ } else {
       const ang = Math.atan2(track(x + scroll + 4) - track(x + scroll - 4), 8);
       ctx.save(); ctx.translate(x, cy - 14); ctx.rotate(grounded ? ang : ang * 0.4 + vy * 0.02);
       ctx.fillStyle = "#c9f07a"; ctx.strokeStyle = "#0a2418"; ctx.lineWidth = 3;
@@ -141,9 +157,10 @@
         ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(px + 3, -35, 3, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
+      }
       // +1 Effekte
       ctx.font = "bold 16px Fredoka, sans-serif";
-      for (const p of pops) { ctx.globalAlpha = p.life / 40; ctx.fillStyle = "#ffc83d"; ctx.fillText("+1", p.x, p.y); }
+      for (const p of pops) { ctx.globalAlpha = p.life / 40; ctx.fillStyle = p.bad ? "#e8414a" : "#ffc83d"; ctx.fillText(p.bad ? "AUA!" : "+1", p.x, p.y); }
       ctx.globalAlpha = 1;
     }
 
@@ -151,7 +168,9 @@
       frame++;
       if (running) {
         scroll += speed;
-        speed = Math.min(5.2, speed + 0.0015);
+        speed = Math.min(SPEEDMAX, speed + 0.0015);
+        if (hurt > 0) hurt--;
+        if (shake > 0) shake *= 0.85, shake < .5 && (shake = 0);
         if (frame % 62 === 0) spawn();
         const ty = track(cartX() + scroll);
         const l = Math.max(0, Math.ceil(TIME - (performance.now() - tStart) / 1000));
@@ -162,6 +181,17 @@
         } else cy = ty;
         for (const it of items) {
           const sx = it.wx - scroll;
+          if (it.obs) {
+            // Treffer, wenn der Wagen beim Vorbeifahren noch (fast) auf der Schiene ist
+            if (!it.hit && !hurt && Math.abs(sx - cartX()) < 24 && track(cartX() + scroll) - cy < 26) {
+              it.hit = true; hurt = 60; shake = 12; lives--;
+              pops.push({ x: sx, y: it.y - 20, life: 40, bad: true });
+              el.querySelector(".cst-lives").textContent = livesTxt();
+              if (navigator.vibrate) navigator.vibrate([60, 30, 60]);
+              if (lives <= 0) { timeUp("CRASH!"); break; }
+            }
+            continue;
+          }
           if (!it.got && Math.abs(sx - cartX()) < 28 && Math.abs(it.y - (cy - 20)) < 28) {
             it.got = true; score++;
             pops.push({ x: sx, y: it.y, life: 40 });
@@ -186,7 +216,9 @@
     });
     function startRun() {
       fit();
-      scroll = 0; speed = 3.2; items = []; pops = []; score = 0; spawnN = 0; vy = 0; grounded = true; cy = track(cartX());
+      lives = LIVES; hurt = 0; shake = 0;
+      if (X) el.querySelector(".cst-lives").textContent = livesTxt();
+      scroll = 0; speed = SPEED0; items = []; pops = []; score = 0; spawnN = 0; vy = 0; grounded = true; cy = track(cartX());
       left = TIME; tStart = performance.now();
       KINDS.forEach(k => { got[k] = 0; });
       el.querySelector(".cst-score").textContent = scoreTxt();
@@ -194,18 +226,19 @@
       wrap.querySelector(".cst-tap").hidden = false;
       running = true;
     }
-    function timeUp() {
+    function timeUp(msg) {
       if (!running) return;
       running = false;
       wrap.querySelector(".cst-tap").hidden = true;
       const ov = document.createElement("div");
       ov.className = "cst-over";
-      ov.innerHTML = `<p>ZEIT UM!<br>${scoreTxt()}</p><button class="btn">🔁 Nochmal</button>`;
+      ov.innerHTML = `<p>${typeof msg === "string" ? msg : "ZEIT UM!"}<br>${scoreTxt()}</p><button class="btn">🔁 Nochmal</button>`;
       ov.querySelector("button").addEventListener("click", e => { e.stopPropagation(); ov.remove(); startRun(); });
       wrap.appendChild(ov);
       if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
     }
     raf = requestAnimationFrame(step);
+    wrap.__st = () => ({ running, lives, cx: cartX(), scroll, cy, grounded, track: track(cartX() + scroll), items: items.map(i => ({ sx: i.wx - scroll, y: i.y, obs: !!i.obs, hit: !!i.hit })) });
 
     function win() {
       running = false; over = true;

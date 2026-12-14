@@ -298,26 +298,24 @@ window.ADVENT = {
     },
 
     15: {
-      type: "invite",
-      title: "Post für dich ✉️",
-      teaser: "Heute ist Post gekommen. ✉️",
-      intro: "Du hast mir schon so oft gekocht. Jetzt bin ich dran! Tipp auf den Umschlag.",
-      card: {
-        kicker: "GUTSCHEIN",
-        title: "Ich koche für dich!",
-        sub: "Einlösbar, wann du willst. Du hast die Wahl.",
-        rows: [
-          { k: "FÜR", v: "Jan, Sternekoch ⭐⭐⭐" },
-          { k: "VON", v: "Leyla" }
-        ]
-      },
-      choiceTitle: "Was wünschst du dir?",
-      choices: [
-        { icon: "🍝", text: "Leyla kocht für mich", reply: "Abgemacht! Sag mir dein Wunschessen und ich koche. Du darfst nur zuschauen. 😌" },
-        { icon: "🍪", text: "Wir backen zusammen Plätzchen", reply: "Plätzchen-Abend! Ich besorge alles, du bringst die Ausstecher-Skills mit. 🎄" },
-        { icon: "👩‍🍳", text: "Wir kochen zusammen", reply: "Team-Kochen! Du Chef, ich Sous-Chefin. 👨‍🍳👩‍🍳" }
+      type: "coaster",
+      extreme: true,
+      ride: "DOBI-EXPRESS 2: EXTREME",
+      title: "Extreme Rollercoaster Time!",
+      teaser: "Heute geht's WIRKLICH nach Rust! 🎢",
+      intro: "Heute ist Europa-Park-Tag! Der Dobi-Express ist zurück, schneller und steiler. Sammle 5 Brezeln und 4 Sterne und spring über die Schneemänner. Du hast 3 Leben. Tippen = springen.",
+      need: { "🥨": 5, "⭐": 4 },
+      time: 45,
+      obstacle: "⛄",
+      missionTitle: "Deine Mission für heute",
+      missionSub: "Antippen zum Abhaken, direkt im Park. Wenn alles erledigt ist, wartet eine Überraschung.",
+      mission: [
+        { icon: "🎢", text: "Die wildeste Achterbahn fahren, die heute offen ist" },
+        { icon: "😱", text: "Ein Fahrfoto anschauen und über unsere Gesichter lachen" },
+        { icon: "🥨", text: "Eine Brezel oder gebrannte Mandeln teilen" },
+        { icon: "📸", text: "Ein Selfie von uns beiden machen, das morgen eine Rolle spielt 👀" }
       ],
-      note: "Danke für jeden Abend, an dem du für uns kochst. ❤️"
+      missionReward: "Level 2 der Europa-Park-Saga geschafft, my love! Danke für diesen Tag mit dir. Mit dir ist jede Achterbahn nur halb so gruselig. ❤️"
     },
 
     16: {
