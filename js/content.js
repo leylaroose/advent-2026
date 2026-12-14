@@ -329,23 +329,11 @@ window.ADVENT = {
     },
 
     17: {
-      type: "stack",
-      title: "Geschenke-Turm",
-      teaser: "Heute brauchst du eine ruhige Hand. 🎁",
-      intro: "Der Weihnachtsmann braucht Hilfe beim Stapeln!",
-      how: "Das Geschenk schwingt oben hin und her. Tipp, um es fallen zu lassen. Triff den Turm! 8 Geschenke hoch, 3 dürfen danebengehen.",
-      goal: 8,
-      lives: 3,
-      endTitle: "TURM<br>GEBAUT!",
-      note: "Stabil wie wir zwei. ❤️"
-    },
-
-    18: {
       type: "invite",
       ticket: true,
       title: "Ein Ticket für dich 🎟️",
-      teaser: "Heute haben wir beide frei. 🎟️",
-      intro: "Wir haben heute beide frei. Und das bedeutet... Tipp aufs Ticket!",
+      teaser: "Heute Abend haben wir was vor. 🎟️",
+      intro: "Heute Abend gehörst du mir. Und das bedeutet... Tipp aufs Ticket!",
       card: {
         kicker: "🎟️ EINTRITTSKARTE · 2 PERSONEN",
         title: "Christkindlesmarkt Karlsruhe",
@@ -356,7 +344,19 @@ window.ADVENT = {
           { k: "AUF DEM PROGRAMM", v: "Glühwein, Salzbrezeln und wir zwei" }
         ]
       },
-      note: "Ein ganzer freier Tag mit dir, und abends Glühwein unter Lichterketten. Mehr Weihnachten geht nicht. ❤️"
+      note: "Ein Abend mit dir und Glühwein unter Lichterketten. Mehr Weihnachten geht nicht. ❤️"
+    },
+
+    18: {
+      type: "stack",
+      title: "Geschenke-Turm",
+      teaser: "Heute brauchst du eine ruhige Hand. 🎁",
+      intro: "Der Weihnachtsmann braucht Hilfe beim Stapeln!",
+      how: "Das Geschenk schwingt oben hin und her. Tipp, um es fallen zu lassen. Triff den Turm! 8 Geschenke hoch, 3 dürfen danebengehen.",
+      goal: 8,
+      lives: 3,
+      endTitle: "TURM<br>GEBAUT!",
+      note: "Stabil wie wir zwei. ❤️"
     },
 
     19: {
