@@ -66,7 +66,7 @@
     const track = X
       ? wx => H * 0.66 + Math.sin(wx * 0.011) * 62 + Math.sin(wx * 0.027 + 1) * 24
       : wx => H * 0.68 + Math.sin(wx * 0.009) * 46 + Math.sin(wx * 0.023 + 1) * 20; // Welt-Koordinate
-    const SPEED0 = X ? 4.3 : 3.2, SPEEDMAX = X ? 6.6 : 5.2;
+    const SPEED0 = X ? 4.1 : 3.2, SPEEDMAX = X ? 6.0 : 5.2;
     let scroll = 0, speed = SPEED0, running = false, over = false, raf = 0, frame = 0;
     const TIME = data.time || 40; let left = TIME, tStart = 0;
     const cartX = () => W * 0.28;
@@ -79,7 +79,7 @@
 
     function jump() {
       if (!running) return;
-      if (grounded) { vy = -9.8; grounded = false; if (navigator.vibrate) navigator.vibrate(12); }
+      if (grounded) { vy = X ? -8.4 : -9.8; grounded = false; if (navigator.vibrate) navigator.vibrate(12); }
     }
     wrap.addEventListener("pointerdown", e => { if (!e.target.closest("button")) jump(); });
 
@@ -88,7 +88,11 @@
       // fester Rhythmus: meist springen nötig (0 = auf der Schiene, 1 = Sprung, 2 = hoher Sprung)
       const lvl = PATTERN[spawnN++ % PATTERN.length];
       if (lvl === "x") { items.push({ wx, obs: data.obstacle || "⛄", y: track(wx) - 18, bob: 0 }); return; }
-      items.push({ wx, y: track(wx) - [22, 74 + Math.random() * 10, 96][lvl], kind: Math.random() < 0.6 ? KINDS[0] : KINDS[1], bob: Math.random() * 6 });
+      // Extreme: immer das, was noch am meisten fehlt (nicht ewig auf Sterne warten)
+      const lack = k => (NEED[k] - (got[k] || 0)) / NEED[k];
+      const kind = X ? (lack(KINDS[1]) > lack(KINDS[0]) ? KINDS[1] : KINDS[0]) : (Math.random() < 0.6 ? KINDS[0] : KINDS[1]);
+      const hs = X ? [22, 58 + Math.random() * 6, 74] : [22, 74 + Math.random() * 10, 96];
+      items.push({ wx, y: track(wx) - hs[lvl], kind, bob: Math.random() * 6 });
     }
 
     function drawWheel(t) {
