@@ -323,7 +323,7 @@ window.ADVENT = {
       title: "Ein Lieblingsmoment",
       teaser: "Heute taut etwas auf. ❄️",
       intro: "Das Foto ist eingefroren. Rubbel das Eis weg!",
-      image: "img/europapark-kuss.jpg",
+      image: "img/europapark-2026.jpg",
       endTitle: "AUFGETAUT!",
       note: "Einer meiner liebsten Momente mit dir. ❤️"
     },
