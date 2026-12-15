@@ -325,7 +325,7 @@ window.ADVENT = {
       intro: "Das Foto ist eingefroren. Rubbel das Eis weg!",
       image: "img/europapark-2026.jpg",
       endTitle: "AUFGETAUT!",
-      note: "Einer meiner liebsten Momente mit dir. ❤️"
+      note: "Europa-Park, die nächste Runde. Auf noch ganz viele davon mit dir, bis wir alt und schrumpelig sind. ❤️"
     },
 
     17: {
